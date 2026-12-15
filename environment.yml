@@ -1,0 +1,23 @@
+# Conda recipe equivalent to requirements.txt, laid out as the reference env 'td_spf_final' is:
+# python, numpy, scipy, pytest and pyflakes from conda-forge, everything else from PyPI (torch included).
+name: tad
+channels: [conda-forge]
+dependencies:
+  - python=3.11
+  - numpy=1.26.4
+  - scipy=1.12.0
+  - libopenblas=0.3.30   # the reference BLAS: another OpenBLAS build changes the last bits of the force-constant
+                         # eigenvectors, hence the thermal snapshots, and the frozen goldens no longer reproduce
+  - pytest
+  - pyflakes
+  - pip
+  # - kimpy=2.1.3   # optional: OpenKIM models (brings the kim-api)
+  - pip:
+      - torch==2.0.1
+      - gpytorch==1.11
+      - linear-operator==0.6
+      - pymatgen==2024.2.8
+      - ase==3.22.0
+      - phonopy==2.23.1
+      - matplotlib==3.8.2
+      - spglib==2.3.0

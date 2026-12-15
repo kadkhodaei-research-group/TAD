@@ -1,0 +1,21 @@
+# Direct dependencies of TAD, pinned to the reference environment (conda env 'td_spf_final':
+# Python 3.11, macOS, x86_64 build).
+# The regression goldens in tests/golden were produced with exactly these versions of these
+# packages (their own dependencies float).  Install with:  pip install -r requirements.txt
+numpy==1.26.4
+scipy==1.12.0
+torch==2.0.1
+gpytorch==1.11
+linear-operator==0.6   # gpytorch's linear-algebra backend; tests/test_corrections_gp.py imports it
+pymatgen==2024.2.8     # no macOS x86_64 wheel on PyPI: pip builds it from source there (needs a C compiler)
+ase==3.22.0
+phonopy==2.23.1        # no binary wheel on PyPI at all: pip builds it from source (needs a C compiler)
+matplotlib==3.8.2      # the analysis/ scripts
+spglib==2.3.0          # tests/test_corrections_stdep.py
+pytest>=7              # pytest.ini uses the 'pythonpath' option (pytest 7.0+)
+pyflakes               # tests/test_static.py (pyflakes warning ratchet)
+# Optional backends (only needed for the corresponding energy models / scripts):
+#   kimpy==2.1.3 (conda-forge, brings the kim-api)   OpenKIM models (--kim-model or kim:MODEL) through ASE's KIM calculator
+#   the lammps python module, else an lmp / lmp_serial / lmp_mpi executable on PATH   the gaop mode (GAOP2 potential)
+#   fhi-vibes==1.1.0 (module vibes)   convert_tdep_fc_to_phonopy.py (TDEP force constants to phonopy; run_stdep.py
+#                                     imports it only for that) and tests/test_corrections_stdep.py
