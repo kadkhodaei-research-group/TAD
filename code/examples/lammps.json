@@ -1,0 +1,7 @@
+{
+  "calculator": "ase.calculators.lammpslib.LAMMPSlib",
+  "lmpcmds": ["pair_style eam/fs", "pair_coeff * * /absolute/path/to/Zr.eam.fs Zr"],
+  "atom_types": {"Zr": 1},
+  "log_file": null,
+  "keep_alive": true
+}
