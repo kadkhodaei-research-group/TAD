@@ -1,0 +1,11 @@
+{
+  "calculator": "ase.calculators.espresso.Espresso",
+  "command": "mpirun -np 16 pw.x -in PREFIX.pwi > PREFIX.pwo",
+  "pseudopotentials": {"Mo": "Mo.pbe-spn-kjpaw_psl.1.0.0.UPF"},
+  "input_data": {
+    "control": {"calculation": "scf", "pseudo_dir": "/absolute/path/to/pseudopotentials", "tprnfor": true},
+    "system": {"ecutwfc": 45, "ecutrho": 360, "occupations": "smearing", "smearing": "mv", "degauss": 0.02},
+    "electrons": {"conv_thr": 1e-8, "mixing_beta": 0.4}
+  },
+  "kpts": [2, 2, 2]
+}
